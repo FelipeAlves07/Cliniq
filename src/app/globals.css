@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ivory: #F6F4EF;
+  --color-white: #FFFFFF;
+  --color-charcoal: #17211C;
+  --color-forest: #315C4C;
+  --color-forest-light: #3E7360;
+  --color-forest-dark: #264A3D;
+  --color-sage: #9CB7A6;
+  --color-sage-light: #B5CBBF;
+  --color-sage-dark: #7A9A88;
+  --color-champagne: #D6A86E;
+  --color-champagne-light: #E2BF8F;
+  --color-champagne-dark: #C29352;
+  --color-sand: #E9DDD0;
+  --color-sand-light: #F0E8DD;
+  --color-sand-dark: #D8C9B8;
+  --color-surface: #F6F4EF;
+  --color-surface-card: #FFFFFF;
+  --color-surface-hover: #F0EDE8;
+  --color-surface-muted: #EDE9E2;
+  --color-border: #E4DFD8;
+  --color-border-light: #EDE9E2;
+  --color-text: #17211C;
+  --color-text-secondary: #4A5650;
+  --color-text-muted: #8A9490;
+  --color-success: #4A8C6A;
+  --color-success-light: #E8F3ED;
+  --color-warning: #C9923A;
+  --color-warning-light: #FBF3E4;
+  --color-danger: #C45B5B;
+  --color-danger-light: #FBEAEA;
+  --color-info: #5A8CA8;
+  --color-info-light: #E8F1F6;
+  --font-sans: 'Manrope', system-ui, -apple-serif, sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-forest);
+    color: white;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 10px;
+  }
+
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
 }
